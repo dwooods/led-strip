@@ -4,8 +4,6 @@ A menu-driven controller for an addressable SK6812/WS2812B-compatible LED strip 
 
 **New here?** Read [JOURNEY.md](JOURNEY.md) for the full story of how this project got built — the Pi 5 GPIO gotcha, hardware wiring decisions, and what building all eleven effects taught along the way.
 
-**New here?** Read [JOURNEY.md](JOURNEY.md) for the full story of how this project got built — the Pi 5 GPIO gotcha, hardware wiring decisions, and what building all eleven effects taught along the way.
-
 ## Hardware
 
 - Raspberry Pi 5
@@ -15,7 +13,7 @@ A menu-driven controller for an addressable SK6812/WS2812B-compatible LED strip 
 - Strip **5V** → an external power supply only — **never** the Pi's own 5V pin (a full strip at full brightness can pull several amps, well beyond what the Pi should source)
 - A 300–500Ω resistor in series on DIN, and/or a 74AHCT125 logic-level shifter, improves reliability (Pi GPIO is 3.3V logic driving a nominally-5V strip) — a short run often works fine direct
 
-The Pi 5 moved GPIO handling to a dedicated RP1 chip, which breaks the classic `rpi_ws281x` / Adafruit `neopixel` libraries (they rely on direct PWM+DMA register access). This project drives the strip over hardware SPI instead, via [`rpi5-ws2812`](https://pypi.org/project/rpi5-ws2812/), which sidesteps that problem entirely.
+The Pi 5 moved GPIO handling to a dedicated RP1 chip, so the direct PWM+DMA register access that the classic `rpi_ws281x` / Adafruit `neopixel` libraries rely on doesn't reach the pins. This project drives the strip over hardware SPI instead, via [`rpi5-ws2812`](https://pypi.org/project/rpi5-ws2812/), which sidesteps that problem entirely. Both libraries now have a Pi 5 route of their own, not tested here: `rpi_ws281x` has an [experimental Pi 5 version](https://github.com/jgarff/rpi_ws281x/wiki/Raspberry-Pi-5-Support) that needs a kernel module you build yourself, and Adafruit has a [separate Pi 5 package](https://pypi.org/project/Adafruit-Blinka-Raspberry-Pi5-Neopixel/), still marked as a pre-release.
 
 ## Setup
 
