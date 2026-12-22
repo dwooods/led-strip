@@ -12,9 +12,11 @@ The first surprise came before a single LED lit up.
 
 ## The Pi 5 problem nobody warns you about
 
-Almost every LED strip tutorial on the internet — and there are thousands — tells you to use `rpi_ws281x` or the Adafruit `neopixel` Python library. Both work great on a Raspberry Pi 4 or older. Neither works on a Raspberry Pi 5.
+Almost every LED strip tutorial on the internet — and there are thousands — tells you to use `rpi_ws281x` or the Adafruit `neopixel` Python library. Both work great on a Raspberry Pi 4 or older. On a Raspberry Pi 5, the way those tutorials use them doesn't work.
 
-The reason is architectural: on every Pi before the 5, GPIO pins were controlled directly by the main SoC, and libraries like `rpi_ws281x` took advantage of that by talking straight to `/dev/mem` and driving the strip's precise timing requirements via PWM and DMA. The Pi 5 changed this. GPIO is now handled by a separate southbridge chip called **RP1**, sitting between the SoC and the pin header. That old direct-register trick simply doesn't reach the pins anymore — it doesn't error dramatically, it just doesn't work, or works unreliably, which is often more confusing than an outright failure.
+The reason is architectural: on every Pi before the 5, GPIO pins were controlled directly by the main SoC, and libraries like `rpi_ws281x` took advantage of that by talking straight to `/dev/mem` and driving the strip's precise timing requirements via PWM and DMA. The Pi 5 changed this. GPIO is now handled by a separate southbridge chip called **RP1**, sitting between the SoC and the pin header. That old direct-register trick simply doesn't reach the pins anymore.
+
+> **Correction, December 22, 2026:** this section used to say that neither library works on a Pi 5, and that they fail without a clear error. Both claims were too broad. By the end of 2024, `rpi_ws281x` had an [experimental Pi 5 version](https://github.com/jgarff/rpi_ws281x/wiki/Raspberry-Pi-5-Support) that needs a kernel module you build yourself, and Adafruit had a [separate Pi 5 package](https://pypi.org/project/Adafruit-Blinka-Raspberry-Pi5-Neopixel/) for `neopixel`, still marked as a pre-release. This project only uses SPI, so neither one is tested here. `rpi_ws281x` also has a "Hardware revision is not supported" error for boards it doesn't recognize.
 
 This is the single biggest thing worth knowing before starting a Pi 5 GPIO project of any kind, and it isn't just an LED problem — it's the reason `RPi.GPIO` itself is unreliable on Pi 5, and why any tutorial that predates the Pi 5 needs a translation step.
 
