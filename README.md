@@ -46,7 +46,7 @@ from anywhere. At the menu, typing a key runs that effect; typing a key followed
 
 ## Preview effects in your browser
 
-`simulator.html` reimplements every effect below in JavaScript and runs it on a virtual 60-pixel strip — no Pi, no wiring, no venv. Clone the repo and open `simulator.html` directly (double-click it, or drag it into a browser tab); it's a single self-contained file with no server or build step required.
+`simulator.html` reimplements every effect below in JavaScript and runs it on a virtual 60-pixel strip — no Pi, no wiring, no venv. **[Run it live in your browser](https://thewoodshed.dev/led-strip/simulator/)**, or clone the repo and open `simulator.html` directly (double-click it, or drag it into a browser tab); it's a single self-contained file with no server or build step required.
 
 Pick an effect from the dropdown and it starts animating immediately; changing the number field (speed/rate/BPM/intensity, matching that effect's optional argument above) restarts it with the new value, the same way picking a key with a number does on the real menu. It's a close port of each effect's actual logic, not just a lookalike — useful for previewing a pattern, or for testing a new one, without needing the hardware in front of you.
 
